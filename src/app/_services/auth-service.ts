@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { secrets } from '../secrets';
+import { consts } from '../consts';
 import { Observable } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 
@@ -7,7 +7,7 @@ import { HttpClient } from '@angular/common/http';
   providedIn: 'root',
 })
 export class AuthService {
-  private readonly BackendUrl = secrets.BACKEND_URL;
+  private readonly BackendUrl = consts.BACKEND_URL;
 
   constructor(private http: HttpClient) {}
 

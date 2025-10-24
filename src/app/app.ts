@@ -1,6 +1,5 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { Router, RouterOutlet } from '@angular/router';
-import { secrets } from './secrets';
 
 @Component({
   selector: 'app-root',

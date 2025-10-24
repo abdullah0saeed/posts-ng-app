@@ -1,12 +1,12 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { secrets } from '../secrets';
+import { consts } from '../consts';
 
 @Injectable({
   providedIn: 'root',
 })
 export class PostsService {
-  private readonly BackendUrl = secrets.BACKEND_URL;
+  private readonly BackendUrl = consts.BACKEND_URL;
 
   constructor(private http: HttpClient) {}
 
