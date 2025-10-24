@@ -1,0 +1,32 @@
+<div class="flex min-h-screen items-center justify-center bg-slate-50 dark:bg-slate-900">
+  <div class="text-center p-8">
+    <div class="inline-flex rounded-full bg-slate-200 dark:bg-slate-800 p-5">
+      <lucide-icon
+        [img]="Compass"
+        class="text-slate-600 dark:text-slate-400"
+        [size]="48"
+      ></lucide-icon>
+    </div>
+
+    <h1
+      class="mt-5 text-5xl md:text-6xl font-extrabold text-slate-800 dark:text-slate-100 tracking-tight"
+    >
+      404 - Page Not Found
+    </h1>
+
+    <p class="mt-4 text-lg text-slate-600 dark:text-slate-400 max-w-md mx-auto">
+      Oops! The page you're looking for seems to have taken a detour. It might have been moved,
+      deleted, or maybe it never existed.
+    </p>
+
+    <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4 cursor-pointer">
+      <a
+        routerLink="/"
+        class="inline-flex items-center justify-center gap-2 rounded-md bg-blue-600 px-6 py-3 text-base font-semibold text-white shadow-sm transition-all hover:bg-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-400"
+      >
+        <lucide-icon [img]="Home" [size]="18"></lucide-icon>
+        Go back Home
+      </a>
+    </div>
+  </div>
+</div>

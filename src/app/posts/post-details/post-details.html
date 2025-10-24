@@ -1,0 +1,129 @@
+<div class="bg-slate-50 dark:bg-slate-900 min-h-screen">
+  <div class="max-w-4xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
+    <!-- Back to All Posts -->
+    <div class="mb-8">
+      <a
+        routerLink="/posts"
+        class="inline-flex cursor-pointer items-center gap-2 text-blue-600 dark:text-blue-400 hover:underline"
+      >
+        <lucide-icon [img]="ArrowLeft" [size]="18"></lucide-icon>
+        Back to all posts
+      </a>
+    </div>
+
+    <!-- Loading and Error States -->
+    <div *ngIf="isLoading" class="text-center py-20">...</div>
+    <div
+      *ngIf="error && !isLoading"
+      class="text-center py-20 bg-red-50 dark:bg-red-900/20 rounded-lg"
+    >
+      ...
+    </div>
+
+    <!-- Post Data -->
+    <article
+      *ngIf="post && !isLoading && !error"
+      class="bg-white dark:bg-slate-800 rounded-xl shadow-lg overflow-hidden"
+    >
+      <form [formGroup]="editForm" (ngSubmit)="onUpdate()">
+        <header class="p-8 border-b border-slate-200 dark:border-slate-700">
+          <!-- VIEW MODE -->
+          <h1
+            *ngIf="!isEditing"
+            class="text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight"
+          >
+            {{ post.title }}
+          </h1>
+
+          <!-- EDIT MODE -->
+          <div *ngIf="isEditing">
+            <label
+              for="title"
+              class="block text-sm font-medium text-slate-500 dark:text-slate-400 mb-1"
+              >Title</label
+            >
+            <input
+              id="title"
+              type="text"
+              formControlName="title"
+              class="w-full text-4xl font-extrabold bg-slate-100 dark:bg-slate-700 rounded-md p-2 focus:ring-2 focus:ring-blue-500 outline-none"
+            />
+          </div>
+
+          <!-- Meta Information -->
+          <div class="mt-4 flex items-center gap-6 text-sm text-slate-500 dark:text-slate-400">
+            <div class="flex items-center gap-2">
+              <lucide-icon [img]="User" [size]="16"></lucide-icon>
+              <span>Author : {{ post.user.name }}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <lucide-icon [img]="Calendar" [size]="16"></lucide-icon>
+              <span>{{ post.createdAt || 'N/A' }}</span>
+            </div>
+          </div>
+        </header>
+
+        <!-- Post Content -->
+        <div class="p-8 prose prose-lg dark:prose-invert max-w-none">
+          <!-- VIEW MODE -->
+          <p *ngIf="!isEditing" class="text-slate-600 dark:text-slate-300">{{ post.content }}</p>
+
+          <!-- EDIT MODE -->
+          <div *ngIf="isEditing">
+            <label
+              for="content"
+              class="block text-sm font-medium text-slate-500 dark:text-slate-400 mb-1"
+              >Content</label
+            >
+            <textarea
+              id="content"
+              formControlName="content"
+              rows="10"
+              class="w-full bg-slate-100 dark:bg-slate-700 rounded-md p-2 focus:ring-2 focus:ring-blue-500 outline-none"
+            ></textarea>
+          </div>
+        </div>
+      </form>
+
+      <!-- ACTION BUTTONS -->
+      <footer
+        class="p-4 bg-slate-50 dark:bg-slate-800/50 flex justify-end items-center gap-3 border-t border-slate-200 dark:border-slate-700"
+      >
+        <!-- VIEW MODE -->
+        <div *ngIf="!isEditing" class="flex gap-3">
+          <button
+            (click)="toggleEditMode()"
+            class="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-md"
+          >
+            <lucide-icon [img]="Edit" [size]="16"></lucide-icon> Update
+          </button>
+          <button
+            (click)="onDelete()"
+            class="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-red-600 hover:bg-red-100 dark:hover:bg-red-900/50 rounded-md"
+          >
+            <lucide-icon [img]="Trash2" [size]="16"></lucide-icon> Delete
+          </button>
+        </div>
+
+        <!-- EDIT MODE -->
+        <div *ngIf="isEditing" class="flex gap-3">
+          <button
+            (click)="cancelEdit()"
+            type="button"
+            class="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-md"
+          >
+            <lucide-icon [img]="X" [size]="16"></lucide-icon> Cancel
+          </button>
+          <button
+            (click)="onUpdate()"
+            type="submit"
+            [disabled]="editForm.invalid"
+            class="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-green-600 hover:bg-green-700 rounded-md disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            <lucide-icon [img]="Check" [size]="16"></lucide-icon> Confirm
+          </button>
+        </div>
+      </footer>
+    </article>
+  </div>
+</div>

@@ -1,0 +1,28 @@
+<article
+  *ngIf="post"
+  class="bg-white dark:bg-slate-800 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 overflow-hidden flex flex-col"
+>
+  <header class="p-6 border-b border-slate-200 dark:border-slate-700">
+    <h2 class="text-2xl font-bold text-slate-800 dark:text-slate-100 tracking-tight">
+      {{ post.title }}
+    </h2>
+    <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
+      Author: <span class="font-semibold">{{ post.user.name }}</span>
+    </p>
+  </header>
+
+  <div class="p-6 grow">
+    <p class="text-slate-600 dark:text-slate-300 line-clamp-3">
+      {{ post.content }}
+    </p>
+  </div>
+
+  <footer class="p-4 bg-slate-50 dark:bg-slate-800/50 flex justify-end items-center gap-3">
+    <a
+      routerLink="/posts/{{ post._id }}"
+      class="inline-flex cursor-pointer items-center justify-center gap-2 px-4 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 bg-transparent rounded-md hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors focus:outline-none focus:ring-2 focus:ring-slate-400"
+    >
+      <lucide-icon [img]="ArrowRight" [size]="20"></lucide-icon>
+    </a>
+  </footer>
+</article>

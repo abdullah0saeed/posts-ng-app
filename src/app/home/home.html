@@ -1,0 +1,53 @@
+<div class="bg-slate-50 dark:bg-slate-900 min-h-screen px-4 sm:px-6 lg:px-8 py-8">
+  <div class="max-w-7xl mx-auto">
+    <header
+      class="mb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
+    >
+      <div>
+        <h1
+          class="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight"
+        >
+          My Posts
+        </h1>
+        <p class="mt-1 text-lg text-slate-600 dark:text-slate-400">
+          A collection of all the articles you have published.
+        </p>
+      </div>
+
+      <!-- CREATE NEW POST -->
+      <a
+        routerLink="/posts/create"
+        class="inline-flex items-center gap-2 justify-center px-5 py-2.5 text-sm font-semibold text-white bg-blue-600 rounded-lg shadow-sm hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors whitespace-nowrap"
+      >
+        <lucide-icon [img]="Plus" [size]="20"></lucide-icon>
+        Create New Post
+      </a>
+    </header>
+
+    <!-- Post Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+      @for (post of userPosts; track post._id) {
+      <app-post-card [post]="post"> </app-post-card>
+      }
+    </div>
+
+    <!-- Empty State -->
+    @if (userPosts && userPosts.length === 0) {
+    <div class="text-center py-16 px-6 bg-white dark:bg-slate-800 rounded-lg shadow-md">
+      <h3 class="text-xl font-semibold text-slate-700 dark:text-slate-200">No Posts Yet</h3>
+      <p class="mt-2 text-slate-500 dark:text-slate-400">
+        It looks like you haven't written any posts. Get started by creating your first one!
+      </p>
+
+      <!-- EMPTY STATE BUTTON -->
+      <a
+        routerLink="/posts/create"
+        class="mt-6 inline-flex items-center gap-2 justify-center px-5 py-2.5 text-sm font-semibold text-white bg-blue-600 rounded-lg shadow-sm hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors"
+      >
+        <lucide-icon [img]="Plus" [size]="20"></lucide-icon>
+        Create New Post
+      </a>
+    </div>
+    }
+  </div>
+</div>
